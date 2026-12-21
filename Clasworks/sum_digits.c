@@ -1,11 +1,14 @@
 #include<stdio.h>
 int sum_of_3digit(int);
+int big(int);
 int main(){
-	int x,sum;
+	int x,sum,s;
 	printf("Enter a 3-digi no. :");
 	scanf("%d",&x);
 	sum=sum_of_3digit(x);
-	printf("sum=%d",sum);
+	printf("\nsum=%d",sum);
+	s=big(x);
+	printf("\nbiggest=%d",s);
 	return 0;
 }
 int sum_of_3digit(int a)
@@ -18,3 +21,14 @@ int sum_of_3digit(int a)
 	s=d1+d2+d3;
 	return s;
 }
+int big(int a)
+{
+	int d1,d2,d3,b;
+	d3=a%10;
+	a=a/10;
+	d2=a%10;
+	d1=a/10;
+	b=(d1>d2&&d1>d3)?d1:(d2>d3?d2:d3);
+	return b;
+}
+
